@@ -5,8 +5,8 @@ from functools import lru_cache
 from fastapi import Depends, FastAPI
 from pydantic import BaseModel, Field
 
-from merchant_engagement.agent import MerchantEngagementService
-from merchant_engagement.config import get_settings
+from agent_lab.agent import AgentService
+from agent_lab.config import get_settings
 
 
 class ChatRequest(BaseModel):
@@ -28,16 +28,16 @@ class ChatResponse(BaseModel):
 
 
 @lru_cache
-def get_service() -> MerchantEngagementService:
+def get_service() -> AgentService:
     """Create and cache one service instance for this API process."""
-    return MerchantEngagementService()
+    return AgentService()
 
 
-app = FastAPI(title="Merchant Engagement LangGraph Lab", version="0.1.0")
+app = FastAPI(title="LangGraph Agent Lab", version="0.1.0")
 
 
 @app.get("/health")
-def health(service: MerchantEngagementService = Depends(get_service)) -> dict:
+def health(service: AgentService = Depends(get_service)) -> dict:
     """Return basic app health and runtime configuration summary."""
     settings = get_settings()
     model = settings.ollama_model if settings.llm_provider == "ollama" else settings.openai_model
@@ -53,7 +53,7 @@ def health(service: MerchantEngagementService = Depends(get_service)) -> dict:
 @app.post("/chat", response_model=ChatResponse)
 def chat(
     request: ChatRequest,
-    service: MerchantEngagementService = Depends(get_service),
+    service: AgentService = Depends(get_service),
 ) -> dict:
     """Process one user message through the agent service."""
     return service.ask(
@@ -67,7 +67,7 @@ def chat(
 def history(
     thread_id: str,
     limit: int = 50,
-    service: MerchantEngagementService = Depends(get_service),
+    service: AgentService = Depends(get_service),
 ) -> dict:
     """Return durable chat history for one thread."""
     return {"thread_id": thread_id, "messages": service.history(thread_id, limit=limit)}
@@ -76,7 +76,7 @@ def history(
 @app.delete("/threads/{thread_id}")
 def reset(
     thread_id: str,
-    service: MerchantEngagementService = Depends(get_service),
+    service: AgentService = Depends(get_service),
 ) -> dict:
     """Delete durable and short-term state for one thread."""
     service.reset(thread_id)

@@ -4,7 +4,7 @@ import os
 from collections.abc import Callable
 from typing import Any
 
-from merchant_engagement.config import Settings
+from agent_lab.config import Settings
 
 
 def configure_langsmith(settings: Settings) -> None:

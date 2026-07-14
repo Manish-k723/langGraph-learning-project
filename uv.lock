@@ -409,7 +409,7 @@ wheels = [
 ]
 
 [[package]]
-name = "merchant-engagement-seperate"
+name = "langgraph-agent-lab"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

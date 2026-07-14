@@ -28,13 +28,13 @@ class Settings(BaseSettings):
     langsmith_tracing: bool = Field(default=False, alias="LANGSMITH_TRACING")
     langsmith_api_key: str = Field(default="", alias="LANGSMITH_API_KEY")
     langsmith_project: str = Field(
-        default="merchant-engagement-seperate",
+        default="langgraph-agent-lab",
         alias="LANGSMITH_PROJECT",
     )
 
     redis_url: str = Field(default="redis://localhost:6379/0", alias="REDIS_URL")
     sqlite_db_path: Path = Field(
-        default=Path("data/merchant_engagement.sqlite3"),
+        default=Path("data/agent_lab.sqlite3"),
         alias="SQLITE_DB_PATH",
     )
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")

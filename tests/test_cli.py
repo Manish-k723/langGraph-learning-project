@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typer.testing import CliRunner
 
-from merchant_engagement.cli import main
+from agent_lab.cli import main
 
 
 class FakeService:
@@ -37,8 +37,8 @@ class FakeService:
 
 
 def test_cli_ask_prints_agent_response(monkeypatch):
-    """merchant-chat ask should call the service and print the response panel."""
-    monkeypatch.setattr(main, "MerchantEngagementService", FakeService)
+    """agent-chat ask should call the service and print the response panel."""
+    monkeypatch.setattr(main, "AgentService", FakeService)
     runner = CliRunner()
 
     result = runner.invoke(
@@ -51,8 +51,8 @@ def test_cli_ask_prints_agent_response(monkeypatch):
 
 
 def test_cli_history_prints_thread_history(monkeypatch):
-    """merchant-chat history should render stored rows in the terminal table."""
-    monkeypatch.setattr(main, "MerchantEngagementService", FakeService)
+    """agent-chat history should render stored rows in the terminal table."""
+    monkeypatch.setattr(main, "AgentService", FakeService)
     runner = CliRunner()
 
     result = runner.invoke(main.app, ["history", "--thread-id", "thread-1", "--limit", "5"])
@@ -63,8 +63,8 @@ def test_cli_history_prints_thread_history(monkeypatch):
 
 
 def test_cli_reset_prints_confirmation(monkeypatch):
-    """merchant-chat reset should call reset and print a confirmation."""
-    monkeypatch.setattr(main, "MerchantEngagementService", FakeService)
+    """agent-chat reset should call reset and print a confirmation."""
+    monkeypatch.setattr(main, "AgentService", FakeService)
     runner = CliRunner()
 
     result = runner.invoke(main.app, ["reset", "--thread-id", "thread-1"])

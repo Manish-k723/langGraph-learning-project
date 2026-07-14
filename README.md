@@ -1,6 +1,6 @@
-# Merchant Engagement LangGraph Lab
+# LangGraph Agent Lab
 
-Terminal-first learning project for a production-shaped merchant engagement assistant.
+Terminal-first learning project for a production-shaped agent assistant.
 
 This lab teaches the full agentic loop:
 
@@ -85,10 +85,10 @@ merchant APIs or MCP servers.
 ## CLI Interface
 
 ```bash
-merchant-chat chat --merchant-id M123 --thread-id demo
-merchant-chat ask "How is my campaign doing?" --merchant-id M123 --thread-id demo
-merchant-chat history --thread-id demo
-merchant-chat reset --thread-id demo
+agent-chat chat --merchant-id M123 --thread-id demo
+agent-chat ask "How is my campaign doing?" --merchant-id M123 --thread-id demo
+agent-chat history --thread-id demo
+agent-chat reset --thread-id demo
 ```
 
 ## API Interface

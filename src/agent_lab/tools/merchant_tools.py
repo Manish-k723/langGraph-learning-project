@@ -5,8 +5,8 @@ from typing import Any
 
 from langchain_core.tools import tool
 
-from merchant_engagement.observability.tracing import traceable
-from merchant_engagement.tools.mock_data import CAMPAIGNS, LEADS, MERCHANTS
+from agent_lab.observability.tracing import traceable
+from agent_lab.tools.mock_data import CAMPAIGNS, LEADS, MERCHANTS
 
 
 def _merchant_or_default(merchant_id: str) -> dict[str, Any]:

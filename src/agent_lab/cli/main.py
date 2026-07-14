@@ -5,9 +5,9 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from merchant_engagement.agent import MerchantEngagementService
+from agent_lab.agent import AgentService
 
-app = typer.Typer(help="Merchant engagement chatbot lab")
+app = typer.Typer(help="Agent chatbot lab")
 console = Console()
 
 
@@ -18,7 +18,7 @@ def ask(
     thread_id: str = typer.Option(..., "--thread-id", "-t"),
 ) -> None:
     """Send one message and print the response."""
-    service = MerchantEngagementService()
+    service = AgentService()
     response = service.ask(thread_id=thread_id, merchant_id=merchant_id, message=message)
     console.print(Panel(response["message"] or "(empty response)", title=f"Agent / {thread_id}"))
 
@@ -29,11 +29,11 @@ def chat(
     thread_id: str = typer.Option(..., "--thread-id", "-t"),
 ) -> None:
     """Start an interactive terminal chat."""
-    service = MerchantEngagementService()
+    service = AgentService()
     console.print(
         Panel(
             "Type a merchant message. Use /history, /reset, or /exit.",
-            title=f"Merchant Engagement / {merchant_id} / {thread_id}",
+            title=f"Agent Lab / {merchant_id} / {thread_id}",
         )
     )
 
@@ -62,14 +62,14 @@ def history_command(
     limit: int = typer.Option(50, "--limit", "-l"),
 ) -> None:
     """Show stored durable chat history for a thread."""
-    service = MerchantEngagementService()
+    service = AgentService()
     _print_history(service.history(thread_id, limit=limit))
 
 
 @app.command()
 def reset(thread_id: str = typer.Option(..., "--thread-id", "-t")) -> None:
     """Delete durable and short-term state for a thread."""
-    service = MerchantEngagementService()
+    service = AgentService()
     service.reset(thread_id)
     console.print(f"[yellow]Reset {thread_id}[/yellow]")
 

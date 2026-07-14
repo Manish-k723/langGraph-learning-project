@@ -8,17 +8,17 @@ from typing import Any
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 
-from merchant_engagement.agent.graph import MerchantEngagementGraph
-from merchant_engagement.config import Settings, get_settings
-from merchant_engagement.memory.redis_store import ShortTermMemory
-from merchant_engagement.memory.sqlite_store import SQLiteStore
-from merchant_engagement.observability.logging import configure_logging
-from merchant_engagement.observability.tracing import configure_langsmith, traceable
+from agent_lab.agent.graph import AgentGraph
+from agent_lab.config import Settings, get_settings
+from agent_lab.memory.redis_store import ShortTermMemory
+from agent_lab.memory.sqlite_store import SQLiteStore
+from agent_lab.observability.logging import configure_logging
+from agent_lab.observability.tracing import configure_langsmith, traceable
 
 logger = logging.getLogger(__name__)
 
 
-class MerchantEngagementService:
+class AgentService:
     """Coordinate one full chatbot run across memory, graph execution, and persistence."""
 
     def __init__(
@@ -42,7 +42,7 @@ class MerchantEngagementService:
         conn = sqlite3.connect(self.settings.checkpointer_db_path, check_same_thread=False)
         return SqliteSaver(conn)
 
-    @traceable(name="MerchantEngagementService.ask", run_type="chain")
+    @traceable(name="AgentService.ask", run_type="chain")
     def ask(self, thread_id: str, merchant_id: str, message: str) -> dict[str, Any]:
         """Process one incoming user message from start to finish."""
         started = time.time()
@@ -65,7 +65,7 @@ class MerchantEngagementService:
         )
         self.short_memory.remember_turn(thread_id, "user", message)
 
-        graph_builder = MerchantEngagementGraph(
+        graph_builder = AgentGraph(
             self.settings,
             self.store,
             self.short_memory,

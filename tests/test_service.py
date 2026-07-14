@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from langchain_core.messages import AIMessage, ToolMessage
 
-from merchant_engagement.agent.service import MerchantEngagementService
-from merchant_engagement.config import Settings
-from merchant_engagement.memory.redis_store import ShortTermMemory
-from merchant_engagement.memory.sqlite_store import SQLiteStore
+from agent_lab.agent.service import AgentService
+from agent_lab.config import Settings
+from agent_lab.memory.redis_store import ShortTermMemory
+from agent_lab.memory.sqlite_store import SQLiteStore
 
 
 class FakeLLM:
@@ -59,11 +59,11 @@ class FakeTextToolCallLLM:
 
 def make_service(tmp_path, fake_redis):
     """
-    Create a real MerchantEngagementService for tests.
+    Create a real AgentService for tests.
 
     Real parts:
     - SQLiteStore
-    - MerchantEngagementService
+    - AgentService
     - LangGraph flow
 
     Fake parts:
@@ -72,13 +72,13 @@ def make_service(tmp_path, fake_redis):
 
     This gives us a fast test that still checks the important production flow.
     """
-    db_path = tmp_path / "merchant_engagement.sqlite3"
+    db_path = tmp_path / "agent_lab.sqlite3"
     settings = Settings(SQLITE_DB_PATH=db_path, LANGSMITH_TRACING=False)
 
     short_memory = ShortTermMemory("redis://fake")
     short_memory._client = fake_redis
 
-    return MerchantEngagementService(
+    return AgentService(
         settings=settings,
         store=SQLiteStore(db_path),
         short_memory=short_memory,
@@ -88,13 +88,13 @@ def make_service(tmp_path, fake_redis):
 
 def make_service_with_llm(tmp_path, fake_redis, llm):
     """Create a service with a caller-provided fake LLM for routing-specific tests."""
-    db_path = tmp_path / "merchant_engagement.sqlite3"
+    db_path = tmp_path / "agent_lab.sqlite3"
     settings = Settings(SQLITE_DB_PATH=db_path, LANGSMITH_TRACING=False)
 
     short_memory = ShortTermMemory("redis://fake")
     short_memory._client = fake_redis
 
-    return MerchantEngagementService(
+    return AgentService(
         settings=settings,
         store=SQLiteStore(db_path),
         short_memory=short_memory,

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from merchant_engagement.api.main import app, get_service
+from agent_lab.api.main import app, get_service
 
 
 class FakeService:

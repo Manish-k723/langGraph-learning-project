@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from merchant_engagement.memory.redis_store import ShortTermMemory
-from merchant_engagement.memory.sqlite_store import SQLiteStore
+from agent_lab.memory.redis_store import ShortTermMemory
+from agent_lab.memory.sqlite_store import SQLiteStore
 
 
 def test_sqlite_store_saves_and_loads_history(tmp_path):

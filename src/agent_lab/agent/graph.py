@@ -15,12 +15,12 @@ from langgraph.graph import StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 from langsmith import traceable
 
-from merchant_engagement.agent.prompts import SYSTEM_PROMPT
-from merchant_engagement.agent.state import AgentState
-from merchant_engagement.config import Settings
-from merchant_engagement.memory.redis_store import ShortTermMemory
-from merchant_engagement.memory.sqlite_store import SQLiteStore
-from merchant_engagement.tools.merchant_tools import build_tools
+from agent_lab.agent.prompts import SYSTEM_PROMPT
+from agent_lab.agent.state import AgentState
+from agent_lab.config import Settings
+from agent_lab.memory.redis_store import ShortTermMemory
+from agent_lab.memory.sqlite_store import SQLiteStore
+from agent_lab.tools.merchant_tools import build_tools
 
 logger = logging.getLogger(__name__)
 
@@ -88,7 +88,7 @@ def _coerce_textual_tool_call(response: AIMessage, tool_names: Iterable[str]) ->
     return response
 
 
-class MerchantEngagementGraph:
+class AgentGraph:
     def __init__(self,  settings: Settings, store: SQLiteStore, short_term_memory: ShortTermMemory,
                  checkpointer: Any | None = None, llm: Any | None = None):
         """Initialize the graph and it stores the shared dependencies,
