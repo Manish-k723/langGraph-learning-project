@@ -1,0 +1,52 @@
+[project]
+name = "merchant-engagement-seperate"
+version = "0.1.0"
+description = "Terminal-first merchant engagement chatbot using LangGraph."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "fastapi>=0.136.1",
+    "langchain>=1.2.15",
+    "langchain-core>=1.3.2",
+    "langchain-ollama>=1.1.0",
+    "langchain-openai>=1.2.1",
+    "langgraph>=1.1.10",
+    "langgraph-checkpoint-sqlite>=3.0.3",
+    "langsmith>=0.7.37",
+    "pydantic>=2.13.3",
+    "pydantic-settings>=2.14.0",
+    "redis>=7.4.0",
+    "rich>=15.0.0",
+    "typer>=0.25.0",
+    "uvicorn>=0.46.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+    "ruff>=0.15.12",
+]
+
+[project.scripts]
+merchant-chat = "merchant_engagement.cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/merchant_engagement"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]
